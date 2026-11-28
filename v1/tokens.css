@@ -1,5 +1,5 @@
 /*!
- * rabsrabi brand kit, v1.1.0: tokens only
+ * rabsrabi brand kit, v1.1.1: tokens only
  * Colors, type and shape tokens (light, dark and auto) with no components or base styles.
  * For a site that keeps its own component CSS. Sites that want the shared header, cards and buttons use brand.css instead.
  * Theme: add data-theme="light|dark" to <html>, or leave it unset to follow the system. brand.js manages that choice.

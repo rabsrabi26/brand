@@ -20,8 +20,9 @@ The guide is a static page, served from this repository with GitHub Pages at [br
 | `v1/brand.js` | Theme switch, logo symbols and the command palette |
 | `v1/logo/` | Logo mark as SVG: light, dark and the small-size version |
 | `v1/favicon.svg`, `v1/*.png` | Favicon, Apple touch icon and 192 / 512 px app icons |
+| `releases/` | Fixed copies of each version with SHA-256 checksums. Use `1.1.1`: the checksum list in `1.1.0` does not match all of its files |
 
-`v1` stays backward compatible: it only gains features (1.1.0 added `tokens.css`, the `themechange` event and the palette opt-out). Breaking changes go in `v2`, so a site never changes under its own feet.
+`v1` stays backward compatible: it only gains features (1.1.0 added `tokens.css`, the `themechange` event and the palette opt-out; 1.1.1 fixes the older `data-theme-choice` theme buttons). Breaking changes go in `v2`, so a site never changes under its own feet.
 
 ## Use it in a site
 

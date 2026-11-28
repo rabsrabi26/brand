@@ -1,12 +1,13 @@
 /*!
- * rabsrabi brand kit, v1.1.0
+ * rabsrabi brand kit, v1.1.1
  * 1. Theme: Auto / Light / Dark, remembered in a cookie on .rabsrabi.com so all three sites agree.
  * 2. Logo sprite: injects <symbol id="rs-mark"> and <symbol id="rs-mark-sm"> for <svg><use href="#rs-mark"/></svg>.
  * 3. Command palette: Ctrl/Cmd+K or "/" opens it. Pages add their own entries with RabsBrand.setItems([...]).
  *
  * Load in <head> without defer, so the saved theme is applied before first paint:
  *   <script src="https://brand.rabsrabi.com/v1/brand.js"></script>
- * Theme buttons: any element with data-theme-choice="auto|light|dark".
+ * Theme button: data-theme-picker on a wrapper, data-theme-trigger on the button (one click cycles Auto, Light, Dark).
+ * Older markup still works: any element with data-theme-choice="auto|light|dark" sets that theme.
  * Palette trigger (optional): any element with data-palette-open.
  *
  * Options (set before this script loads):
@@ -263,6 +264,9 @@
       }
     }
 
+    var choice = e.target.closest && e.target.closest("[data-theme-choice]");
+    if (choice) { setTheme(choice.getAttribute("data-theme-choice")); return; }
+
     var trigger = e.target.closest && e.target.closest("[data-theme-trigger]");
     if (trigger) {
       var choices = ["auto", "light", "dark"];
@@ -279,7 +283,7 @@
   else ready();
 
   window.RabsBrand = {
-    version: "1.1.0",
+    version: "1.1.1",
     getTheme: getTheme,
     setTheme: setTheme,
     palette: { open: open, close: close, setItems: setItems }
